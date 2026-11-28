@@ -49,6 +49,7 @@ class LotNumber extends Model
     public function suppliers(): BelongsToMany
     {
         return $this->belongsToMany(Supplier::class, 'ops.lot_suppliers', 'lot_number_id', 'supplier_id')
+            ->select(['core.suppliers.id', 'core.suppliers.code', 'core.suppliers.name', 'core.suppliers.production_division_id'])
             ->withPivot('id')->orderByPivot('id');
     }
 

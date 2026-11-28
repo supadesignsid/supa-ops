@@ -667,3 +667,19 @@
         flex: 1 1 130px;
     }
 }
+.lot-input-fields { min-width: 0; border: 0; margin: 0; padding: 0; }
+.lot-supplier-layout { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 6px; }
+.lot-supplier-entries { display: grid; gap: 6px; min-width: 0; }
+.lot-quantity, .lot-row-actions { display: flex; align-items: center; gap: 6px; }
+.lot-quantity input { flex: 1 1 100px; min-width: 85px; }
+.lot-quantity select, .sheet-table td .lot-quantity select { flex: 0 0 auto; width: auto; min-width: 0; }
+.lot-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; padding: 0 24px 16px; }
+.lot-filters label { margin: 0; }
+.lot-filters input, .lot-filters select { display: block; margin-top: 4px; }
+.lot-filters a { text-decoration: none; }
+.lot-pagination { display: flex; align-items: center; justify-content: center; gap: 16px; }
+.lot-pagination a { color: var(--olive); }
+.lot-field-label { color: #3c5544; font-size: 12px; font-weight: 750; }
+.lot-row-actions .button { padding: 5px 8px; }
+.mobile-backdrop { border: 0; }
+.button:disabled, .sheet-delete:disabled, .supplier-add:disabled { opacity: .55; cursor: default; }
