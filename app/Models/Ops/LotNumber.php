@@ -6,13 +6,17 @@ use App\Models\Core\Customer;
 use App\Models\Core\Product;
 use App\Models\Core\ProductionDivision;
 use App\Models\Core\Supplier;
+use App\Models\Sales\JobOrder;
 use App\Services\LotCodeFormatter;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class LotNumber extends Model
 {
+    use softDeletes;
+
     protected $table = 'ops.lot_numbers';
 
     protected $fillable = [
@@ -51,6 +55,11 @@ class LotNumber extends Model
         return $this->belongsToMany(Supplier::class, 'ops.lot_suppliers', 'lot_number_id', 'supplier_id')
             ->select(['core.suppliers.id', 'core.suppliers.code', 'core.suppliers.name', 'core.suppliers.production_division_id'])
             ->withPivot('id')->orderByPivot('id');
+    }
+
+    public function po(): BelongsTo
+    {
+        return $this->belongsTo(JobOrder::class, 'po_id');
     }
 
     public function getMaterialLotCodeAttribute(): string

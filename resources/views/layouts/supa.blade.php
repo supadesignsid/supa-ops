@@ -16,7 +16,7 @@
     @include('partials.supa-sidebar')
     <div class="mobile-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
     <div class="page-area">
-        <main class="page-main" id="mainContent" style="padding: 16px 16px 0 16px;">
+        <main class="page-main" id="mainContent">
             @yield('content')
         </main>
     </div>

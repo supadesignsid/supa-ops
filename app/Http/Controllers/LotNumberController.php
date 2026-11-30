@@ -48,6 +48,7 @@ class LotNumberController extends Controller
             ->through(fn (LotNumber $lot) => [
                 'id' => $lot->id,
                 'production_code' => $lot->production_code,
+                'po_number' => $lot->po?->po_no,
                 'material_lot_code' => $lot->material_lot_code,
                 'production_date' => $lot->production_date?->toDateString(),
                 'product_code' => $lot->product?->code,
@@ -96,6 +97,7 @@ class LotNumberController extends Controller
             'quantity' => $lotNumber->quantity,
             'quantity_unit' => 'kg',
             'production_code' => $lotNumber->production_code,
+            'po_number' => $lotNumber->po?->po_no,
             'material_lot_code' => $lotNumber->material_lot_code,
             'supplier_ids' => $lotNumber->suppliers->pluck('id')->values(),
         ]);

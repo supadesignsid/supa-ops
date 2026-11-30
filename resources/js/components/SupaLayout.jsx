@@ -37,7 +37,7 @@ function Sidebar({ url, expanded, toggle }) {
         </button>
     </aside>;
 }
-
+ 
 export default function SupaLayout({ children, url, userName }) {
     const [expanded, setExpanded] = useState(false);
     const toggle = () => setExpanded((previous) => !previous);

@@ -189,11 +189,12 @@ function History({ lots, filters, urls, divisions, options }) {
         {actionError && <div className="alert error" role="alert">{actionError}</div>}
         <div className="table-wrap">
             <table>
-                <thead><tr>{['Kode Produksi', 'Kode Lot Bahan Baku', 'Kode Produk', 'Tanggal Produksi', 'Divisi', 'Supplier', 'Qty', 'Customer', 'Aksi']
+                <thead><tr>{['PO Number','Kode Produksi', 'Kode Lot Bahan Baku', 'Kode Produk', 'Tanggal Produksi', 'Divisi', 'Supplier', 'Qty', 'Customer', 'Aksi']
                     .map((label) => <th scope="col" key={label}>{label}</th>)}</tr></thead>
                 <tbody>{lots.data.map((lot) => {
                     const DivisionIcon = divisionIcons[lot.division_id] ?? CircleHelp;
                     return <tr key={lot.id}>
+                        <td><strong>{lot.po_number}</strong></td>
                         <td><strong>{lot.production_code}</strong></td>
                         <td>{lot.material_lot_code}</td>
                         <td>{lot.product_code ?? '—'}</td>

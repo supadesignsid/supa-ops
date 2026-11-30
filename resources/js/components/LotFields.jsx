@@ -100,8 +100,8 @@ export function useQueues(rows, url, version = 0) {
             taken: data?.used?.includes(Number(queue)) ?? false,
             status: !scope ? 'Pilih divisi dan tanggal'
                 : data?.failed ? 'Pratinjau antrean gagal'
-                : !data ? 'Memeriksa antrean…'
-                : queue ? '' : 'Otomatis saat disimpan',
+                    : !data ? 'Memeriksa antrean…'
+                        : queue ? '' : 'Otomatis saat disimpan',
         };
     });
 }
@@ -130,20 +130,21 @@ export function LotFields({ row, change, options, preview, renderField }) {
             <small className="queue-status">{preview.taken ? 'Nomor sudah dipakai' : preview.status}</small>
         </>,
         supplier_ids: <div className="supplier-layout lot-supplier-layout">
-            <div className="lot-supplier-entries">
-                {supplierIds.map((id, index) => (
-                    <div key={index} className="supplier-entry">
-                        <SearchSelect label={`Supplier ${index + 1}`} value={id}
-                            options={options.suppliersByDivision[row.product_division_id] ?? emptyOptions}
-                            onChange={(value) => change('supplier_ids', supplierIds.map((existing, position) => index === position ? value : existing))} />
-                        <button type="button" className="sheet-delete" aria-label={`Hapus supplier ${index + 1}`}
-                            disabled={supplierIds.length === 1}
-                            onClick={() => change('supplier_ids', supplierIds.filter((_, position) => index !== position))}>×</button>
-                    </div>
-                ))}
+            <div className="d-flex flex-column gap-1">
+                <div className="lot-supplier-entries">
+                    {supplierIds.map((id, index) => (
+                        <div key={index} className="supplier-entry">
+                            <SearchSelect label={`Supplier ${index + 1}`} value={id}
+                                options={options.suppliersByDivision[row.product_division_id] ?? emptyOptions}
+                                onChange={(value) => change('supplier_ids', supplierIds.map((existing, position) => index === position ? value : existing))} />
+                            <button type="button" className="sheet-delete" aria-label={`Hapus supplier ${index + 1}`}
+                                disabled={supplierIds.length === 1}
+                                onClick={() => change('supplier_ids', supplierIds.filter((_, position) => index !== position))}>×</button>
+                        </div>
+                    ))}
+                </div>
+                <button type="button" className="supplier-add" disabled={!row.product_division_id || supplierIds.length >= 20} onClick={() => change('supplier_ids', [...supplierIds, ''])}>+ Supplier</button>
             </div>
-            <button type="button" className="supplier-add" disabled={!row.product_division_id || supplierIds.length >= 20}
-                onClick={() => change('supplier_ids', [...supplierIds, ''])}>+ Supplier</button>
         </div>,
         material_lot: numberField('material_lot', 'Lot manual', {
             inputMode: 'numeric', pattern: '[0-9]+', maxLength: 20, className: 'cell-lot', required: true,
