@@ -15,9 +15,9 @@ return new class extends Migration
             Schema::create('ops.sifter_meshes', function (Blueprint $table): void {
                 $table->id();
                 $table->string('name');
-                $table->created_at('time_stamp')->nullable();
-                $table->updated_at('time_stamp')->nullable();
-                $table->deleted_at('time_stamp')->nullable();
+                $table->timestamp('created_at')->nullable();
+                $table->timestamp('updated_at')->nullable();
+                $table->timestamp('deleted_at')->nullable();
             });
         }
     }

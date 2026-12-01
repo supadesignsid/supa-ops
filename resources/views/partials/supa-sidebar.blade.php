@@ -6,7 +6,7 @@
                class="nav-item {{ request()->routeIs('lot-numbers.*') ? 'active' : '' }}"
                title="Lot Number Generator" aria-label="Lot Number Generator"
                @if(request()->routeIs('lot-numbers.*')) aria-current="page" @endif>
-                <i data-lucide="layout-dashboard" aria-hidden="true"></i>
+                <i data-lucide="clipboard" aria-hidden="true"></i>
                 <span class="nav-label">Lot Number Generator</span>
             </a>
             @if(Route::has('ops.job-orders.index'))

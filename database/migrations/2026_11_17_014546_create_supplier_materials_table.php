@@ -16,9 +16,9 @@ return new class extends Migration
                 $table->id();
                 $table->foreignId('supplier_id');
                 $table->foreignId('material_id');
-                $table->created_at('timestamp')->nullable();
-                $table->updated_at('timestamp')->nullable();
-                $table->deleted_at('timestamp')->nullable();
+                $table->timestamp('created_at')->nullable();
+                $table->timestamp('updated_at')->nullable();
+                $table->timestamp('deleted_at')->nullable();
             });
         }
     }

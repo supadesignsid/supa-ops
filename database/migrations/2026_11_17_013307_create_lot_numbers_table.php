@@ -28,8 +28,8 @@ return new class extends Migration
                 $table->string('material_lot', 50);
                 $table->string('production_code', 50);
                 $table->decimal('quantity', 12, 2);
-                $table->updated_at('time_stamp')->nullable();
-                $table->deleted_at('time_stamp')->nullable();
+                $table->timestamp('updated_at')->nullable();
+                $table->timestamp('deleted_at')->nullable();
             });
         }
     }

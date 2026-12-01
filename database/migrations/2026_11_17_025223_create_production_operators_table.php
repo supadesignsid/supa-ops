@@ -16,9 +16,9 @@ return new class extends Migration
                 $table->id();
                 $table->integer('job_order_id');
                 $table->integer('employee_production_id');
-                $table->created_at('time_stamp')->nullable();
-                $table->updated_at('time_stamp')->nullable();
-                $table->deleted_at('time_stamp')->nullable();
+                $table->timestamp('created_at')->nullable();
+                $table->timestamp('updated_at')->nullable();
+                $table->timestamp('deleted_at')->nullable();
             });
         }
     }

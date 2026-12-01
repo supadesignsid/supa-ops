@@ -17,9 +17,9 @@ return new class extends Migration
                 $table->string('code');
                 $table->string('name');
                 $table->foreignId('production_division_id');
-                $table->created_at('timestamp')->nullable();
-                $table->updated_at('timestamp')->nullable();
-                $table->deleted_at('timestamp')->nullable();
+                $table->timestamp('created_at')->nullable();
+                $table->timestamp('updated_at')->nullable();
+                $table->timestamp('deleted_at')->nullable();
             });
         }
     }

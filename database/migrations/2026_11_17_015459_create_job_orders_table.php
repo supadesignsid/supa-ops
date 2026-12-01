@@ -31,9 +31,9 @@ return new class extends Migration
                 $table->integer('packaging_quantity')->nullable();
                 $table->string('material_item_request')->nullable();
                 $table->decimal('quantity_item_request', 12, 2)->nullable();
-                $table->created_at('time_stamp')->nullable();
-                $table->updated_at('time_stamp')->nullable();
-                $table->deleted_at('time_stamp')->nullable();
+                $table->timestamp('created_at')->nullable();
+                $table->timestamp('updated_at')->nullable();
+                $table->timestamp('deleted_at')->nullable();
             });
         }
     }

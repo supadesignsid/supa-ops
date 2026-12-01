@@ -26,7 +26,7 @@ function Sidebar({ url, expanded, toggle }) {
         <div className="side-inner">
             <nav className="sidebar-nav" aria-label="Navigasi utama">
                 <Link className="nav-item active" href={url} aria-current="page" aria-label="Lot Number Generator">
-                    <LayoutDashboard aria-hidden="true" />
+                    <  aria-hidden="true" />
                     <span className="nav-label">Lot Number Generator</span>
                 </Link>
             </nav>
